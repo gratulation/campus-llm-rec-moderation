@@ -1,0 +1,266 @@
+{
+  "experiment": "kmeans_k_search",
+  "feature": "交互矩阵按用户做 L2 归一化 (320x60 稀疏 0/1)",
+  "ks": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_trials": 90,
+  "best": {
+    "k": 2,
+    "silhouette_mean": 0.1433,
+    "silhouette_std": 0.0001,
+    "silhouette_min": 0.1432,
+    "silhouette_max": 0.1434,
+    "inertia_mean": 205.13,
+    "ari_group_mean": 0.4506,
+    "min_cluster_size_mean": 152.4
+  },
+  "chosen_k": 2,
+  "chosen_model": {
+    "n_init": 10,
+    "seed": 42,
+    "inertia": 205.12,
+    "silhouette": 0.1433
+  },
+  "summary": [
+    {
+      "k": 2,
+      "silhouette_mean": 0.1433,
+      "silhouette_std": 0.0001,
+      "silhouette_min": 0.1432,
+      "silhouette_max": 0.1434,
+      "inertia_mean": 205.13,
+      "ari_group_mean": 0.4506,
+      "min_cluster_size_mean": 152.4
+    },
+    {
+      "k": 3,
+      "silhouette_mean": 0.0916,
+      "silhouette_std": 0.0555,
+      "silhouette_min": -0.0108,
+      "silhouette_max": 0.1303,
+      "inertia_mean": 197.36,
+      "ari_group_mean": 0.5007,
+      "min_cluster_size_mean": 54.9
+    },
+    {
+      "k": 4,
+      "silhouette_mean": 0.06,
+      "silhouette_std": 0.0399,
+      "silhouette_min": -0.0024,
+      "silhouette_max": 0.0963,
+      "inertia_mean": 192.12,
+      "ari_group_mean": 0.4481,
+      "min_cluster_size_mean": 37.6
+    },
+    {
+      "k": 5,
+      "silhouette_mean": 0.0704,
+      "silhouette_std": 0.0301,
+      "silhouette_min": 0.0114,
+      "silhouette_max": 0.0965,
+      "inertia_mean": 186.42,
+      "ari_group_mean": 0.4796,
+      "min_cluster_size_mean": 26.8
+    },
+    {
+      "k": 6,
+      "silhouette_mean": 0.0762,
+      "silhouette_std": 0.0239,
+      "silhouette_min": 0.0107,
+      "silhouette_max": 0.097,
+      "inertia_mean": 182.8,
+      "ari_group_mean": 0.4429,
+      "min_cluster_size_mean": 16.7
+    },
+    {
+      "k": 7,
+      "silhouette_mean": 0.0643,
+      "silhouette_std": 0.0245,
+      "silhouette_min": 0.0218,
+      "silhouette_max": 0.0922,
+      "inertia_mean": 179.49,
+      "ari_group_mean": 0.435,
+      "min_cluster_size_mean": 13.2
+    },
+    {
+      "k": 8,
+      "silhouette_mean": 0.0613,
+      "silhouette_std": 0.02,
+      "silhouette_min": 0.0213,
+      "silhouette_max": 0.0855,
+      "inertia_mean": 177.13,
+      "ari_group_mean": 0.4104,
+      "min_cluster_size_mean": 9.0
+    },
+    {
+      "k": 9,
+      "silhouette_mean": 0.052,
+      "silhouette_std": 0.0252,
+      "silhouette_min": 0.024,
+      "silhouette_max": 0.089,
+      "inertia_mean": 174.31,
+      "ari_group_mean": 0.3724,
+      "min_cluster_size_mean": 7.8
+    },
+    {
+      "k": 10,
+      "silhouette_mean": 0.0544,
+      "silhouette_std": 0.0248,
+      "silhouette_min": 0.0243,
+      "silhouette_max": 0.0867,
+      "inertia_mean": 171.48,
+      "ari_group_mean": 0.3814,
+      "min_cluster_size_mean": 7.6
+    }
+  ],
+  "profile": [
+    {
+      "cluster": 0,
+      "size": 168,
+      "avg_interactions": 17.76,
+      "category_share": {
+        "二手交易": 0.095,
+        "失物招领": 0.103,
+        "社团活动": 0.22,
+        "讲座信息": 0.35,
+        "课程资料": 0.233
+      },
+      "group_composition": {
+        "0": 80,
+        "1": 80,
+        "2": 4,
+        "3": 4
+      }
+    },
+    {
+      "cluster": 1,
+      "size": 152,
+      "avg_interactions": 15.17,
+      "category_share": {
+        "二手交易": 0.392,
+        "失物招领": 0.394,
+        "社团活动": 0.072,
+        "讲座信息": 0.075,
+        "课程资料": 0.067
+      },
+      "group_composition": {
+        "0": 0,
+        "1": 0,
+        "2": 76,
+        "3": 76
+      }
+    }
+  ],
+  "feature_compare_category_share": [
+    {
+      "k": 2,
+      "silhouette_mean": 0.4916,
+      "silhouette_std": 0.0,
+      "inertia_mean": 32.424,
+      "ari_group": 0.4543,
+      "ari_vs_binary_k2": 0.9875
+    },
+    {
+      "k": 3,
+      "silhouette_mean": 0.4419,
+      "silhouette_std": 0.0883,
+      "inertia_mean": 25.532,
+      "ari_group": 0.5842,
+      "ari_vs_binary_k2": null
+    },
+    {
+      "k": 4,
+      "silhouette_mean": 0.3633,
+      "silhouette_std": 0.0758,
+      "inertia_mean": 21.746,
+      "ari_group": 0.5234,
+      "ari_vs_binary_k2": null
+    },
+    {
+      "k": 5,
+      "silhouette_mean": 0.3495,
+      "silhouette_std": 0.0494,
+      "inertia_mean": 17.125,
+      "ari_group": 0.4978,
+      "ari_vs_binary_k2": null
+    },
+    {
+      "k": 6,
+      "silhouette_mean": 0.3534,
+      "silhouette_std": 0.042,
+      "inertia_mean": 14.542,
+      "ari_group": 0.4756,
+      "ari_vs_binary_k2": null
+    },
+    {
+      "k": 7,
+      "silhouette_mean": 0.3512,
+      "silhouette_std": 0.0329,
+      "inertia_mean": 13.232,
+      "ari_group": 0.4525,
+      "ari_vs_binary_k2": null
+    },
+    {
+      "k": 8,
+      "silhouette_mean": 0.3571,
+      "silhouette_std": 0.0336,
+      "inertia_mean": 11.522,
+      "ari_group": 0.4248,
+      "ari_vs_binary_k2": null
+    }
+  ],
+  "discussion": {
+    "k2": {
+      "k": 2,
+      "silhouette_mean": 0.1433,
+      "silhouette_std": 0.0001,
+      "silhouette_min": 0.1432,
+      "silhouette_max": 0.1434,
+      "inertia_mean": 205.13,
+      "ari_group_mean": 0.4506,
+      "min_cluster_size_mean": 152.4
+    },
+    "k3": {
+      "k": 3,
+      "silhouette_mean": 0.0916,
+      "silhouette_std": 0.0555,
+      "silhouette_min": -0.0108,
+      "silhouette_max": 0.1303,
+      "inertia_mean": 197.36,
+      "ari_group_mean": 0.5007,
+      "min_cluster_size_mean": 54.9
+    },
+    "k4": {
+      "k": 4,
+      "silhouette_mean": 0.06,
+      "silhouette_std": 0.0399,
+      "silhouette_min": -0.0024,
+      "silhouette_max": 0.0963,
+      "inertia_mean": 192.12,
+      "ari_group_mean": 0.4481,
+      "min_cluster_size_mean": 37.6
+    },
+    "note": "k=2 轮廓系数最高且跨随机种子零波动, 最终选 k=2; k=3 平均轮廓系数更低且极不稳定(不同种子 0.13 到负值), 但 ARI 与潜在社团分组更高; k=4 轮廓系数仅 0.06 且方差大。说明不能只看轮廓系数最高或只看业务分组数, 需同时考虑稳定性与可分性。"
+  }
+}

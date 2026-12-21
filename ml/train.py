@@ -49,7 +49,7 @@ def run_supervised(d):
     tr, te = D.train_test_split(list(range(len(y))), 0.25, seed=7)
     Xtr, Xte, ytr, yte = X[tr], X[te], y[tr], y[te]
     rows = []
-    for name, kw_grid in [("logreg", {"lr": [0.2, 0.5], "l2": [0.001, 0.01, 0.1]}),
+    for name, kw_grid in [("logreg", {"lr": [0.5, 1.0, 2.0], "l2": [0.01, 0.1, 0.25]}),
                           ("knn", {"k": [3, 5, 9]}),
                           ("nb", {}),
                           ("tree", {"max_depth": [3, 6, 10]})]:
@@ -84,7 +84,7 @@ def _grid(spec):
 def run_cluster(d):
     R = D.build_matrix(d["inter"], len(d["users"]), len(d["items"]))
     X = R / (np.linalg.norm(R, axis=1, keepdims=True) + 1e-9)
-    res = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 8))
+    res = cluster.choose_k(X, ks=(2, 3, 4, 5, 6, 8), seed=42, n_init=5)
     best = max(res, key=lambda r: r[1])
     _dump("cluster", {"grid": [{"k": k, "silhouette": round(s, 4), "inertia": round(i, 1)}
                                for k, s, i in res],

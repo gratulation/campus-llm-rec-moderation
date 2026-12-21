@@ -2,7 +2,7 @@
   "grid": [
     {
       "k": 2,
-      "silhouette": 0.1432,
+      "silhouette": 0.1433,
       "inertia": 205.1
     },
     {
@@ -12,25 +12,25 @@
     },
     {
       "k": 4,
-      "silhouette": 0.0921,
-      "inertia": 189.2
+      "silhouette": 0.0836,
+      "inertia": 188.5
     },
     {
       "k": 5,
-      "silhouette": 0.0667,
-      "inertia": 186.8
+      "silhouette": 0.006,
+      "inertia": 184.9
     },
     {
       "k": 6,
-      "silhouette": 0.0756,
-      "inertia": 183.5
+      "silhouette": 0.0134,
+      "inertia": 179.9
     },
     {
       "k": 8,
-      "silhouette": 0.0895,
-      "inertia": 177.6
+      "silhouette": 0.0264,
+      "inertia": 174.5
     }
   ],
   "best_k": 2,
-  "best_silhouette": 0.1432
+  "best_silhouette": 0.1433
 }
