@@ -121,7 +121,7 @@ def run_recommend(d, epochs=40):
     for name, model in [("popularity", RC.Popularity()),
                         ("itemknn", RC.ItemKNN(topk=30)),
                         ("mf", RC.MF(k=16, epochs=epochs, seed=42)),
-                        ("socialmf", RC.SocialMF(k=16, epochs=epochs, alpha=0.6, seed=42))]:
+                        ("socialmf", RC.SocialMF(k=16, epochs=epochs, alpha=0.5, seed=42))]:
         t0 = time.time()
         model.fit(Rtr) if name != "socialmf" else model.fit(Rtr, W)
         S = model.score(Rtr)
