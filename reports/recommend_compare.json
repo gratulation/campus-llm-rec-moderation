@@ -1,0 +1,364 @@
+{
+  "experiment": "recommend_compare_socialmf_coldstart",
+  "protocol": {
+    "split": "按用户 8:2 留出 (_leave_out)",
+    "tune_split_seed": 7,
+    "main_split_seed": 42,
+    "robust_splits": [
+      42,
+      43,
+      44
+    ],
+    "epochs": 40,
+    "seed_model": 42,
+    "cold_rule": "训练集交互数 < 3 的用户, 共 20 名; 其测试相关物品总数约 20 个/切分"
+  },
+  "alpha_grid_split7": [
+    {
+      "alpha": 0.0,
+      "p@10": 0.1813,
+      "r@10": 0.5979,
+      "cold_p@10": 0.015,
+      "cold_users": 20,
+      "edge_cos": 0.807,
+      "random_cos": 0.7941,
+      "social_penalty": 0.13312,
+      "sec": 1.26
+    },
+    {
+      "alpha": 0.05,
+      "p@10": 0.1856,
+      "r@10": 0.6124,
+      "cold_p@10": 0.025,
+      "cold_users": 20,
+      "edge_cos": 0.8614,
+      "random_cos": 0.8357,
+      "social_penalty": 0.09278,
+      "sec": 1.25
+    },
+    {
+      "alpha": 0.1,
+      "p@10": 0.1903,
+      "r@10": 0.6278,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "edge_cos": 0.9,
+      "random_cos": 0.8677,
+      "social_penalty": 0.06675,
+      "sec": 1.25
+    },
+    {
+      "alpha": 0.2,
+      "p@10": 0.1922,
+      "r@10": 0.634,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "edge_cos": 0.9449,
+      "random_cos": 0.91,
+      "social_penalty": 0.03764,
+      "sec": 1.25
+    },
+    {
+      "alpha": 0.3,
+      "p@10": 0.1909,
+      "r@10": 0.6299,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "edge_cos": 0.9668,
+      "random_cos": 0.9347,
+      "social_penalty": 0.02334,
+      "sec": 1.25
+    },
+    {
+      "alpha": 0.5,
+      "p@10": 0.195,
+      "r@10": 0.6433,
+      "cold_p@10": 0.04,
+      "cold_users": 20,
+      "edge_cos": 0.985,
+      "random_cos": 0.961,
+      "social_penalty": 0.01099,
+      "sec": 1.24
+    },
+    {
+      "alpha": 0.8,
+      "p@10": 0.1912,
+      "r@10": 0.6309,
+      "cold_p@10": 0.04,
+      "cold_users": 20,
+      "edge_cos": 0.9936,
+      "random_cos": 0.9784,
+      "social_penalty": 0.00481,
+      "sec": 1.25
+    },
+    {
+      "alpha": 1.2,
+      "p@10": 0.1834,
+      "r@10": 0.6052,
+      "cold_p@10": 0.035,
+      "cold_users": 20,
+      "edge_cos": 0.9972,
+      "random_cos": 0.9884,
+      "social_penalty": 0.00215,
+      "sec": 1.24
+    }
+  ],
+  "best_alpha": 0.5,
+  "lambda_grid_split7": [
+    {
+      "lambda": 0.0,
+      "p@10": 0.195,
+      "r@10": 0.6433,
+      "cold_p@10": 0.04,
+      "cold_users": 20
+    },
+    {
+      "lambda": 0.25,
+      "p@10": 0.2056,
+      "r@10": 0.6784,
+      "cold_p@10": 0.04,
+      "cold_users": 20
+    },
+    {
+      "lambda": 0.5,
+      "p@10": 0.21,
+      "r@10": 0.6928,
+      "cold_p@10": 0.045,
+      "cold_users": 20
+    },
+    {
+      "lambda": 0.75,
+      "p@10": 0.21,
+      "r@10": 0.6928,
+      "cold_p@10": 0.05,
+      "cold_users": 20
+    },
+    {
+      "lambda": 1.0,
+      "p@10": 0.2094,
+      "r@10": 0.6907,
+      "cold_p@10": 0.045,
+      "cold_users": 20
+    },
+    {
+      "lambda": 1.5,
+      "p@10": 0.2094,
+      "r@10": 0.6907,
+      "cold_p@10": 0.045,
+      "cold_users": 20
+    }
+  ],
+  "best_lambda": 0.75,
+  "main_split42": [
+    {
+      "model": "popularity",
+      "p@10": 0.1278,
+      "r@10": 0.4216,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "sec": 0.01
+    },
+    {
+      "model": "itemknn",
+      "p@10": 0.2153,
+      "r@10": 0.7103,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "sec": 0.01
+    },
+    {
+      "model": "mf",
+      "p@10": 0.1781,
+      "r@10": 0.5876,
+      "cold_p@10": 0.02,
+      "cold_users": 20,
+      "sec": 1.01
+    },
+    {
+      "model": "socialmf_buggy(alpha=0.6)",
+      "p@10": 0.1422,
+      "r@10": 0.4691,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "sec": 1.2,
+      "edge_cos": 0.1171,
+      "random_cos": 0.3627,
+      "social_penalty": 2.28466
+    },
+    {
+      "model": "socialmf_fixed(alpha=0.5)",
+      "p@10": 0.1969,
+      "r@10": 0.6495,
+      "cold_p@10": 0.04,
+      "cold_users": 20,
+      "sec": 1.2,
+      "edge_cos": 0.9851,
+      "random_cos": 0.9617,
+      "social_penalty": 0.01093
+    },
+    {
+      "model": "socialmf_hybrid(lam=0.75)",
+      "p@10": 0.2147,
+      "r@10": 0.7082,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "sec": 1.21
+    },
+    {
+      "model": "socialmf_hybrid+冷启动回退(lam=0.75)",
+      "p@10": 0.2147,
+      "r@10": 0.7082,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "sec": 1.21
+    }
+  ],
+  "cold_start_ceiling": {
+    "cold_users": 20,
+    "cold_relevant_test_items": 17,
+    "cold_max_possible_p@10": 0.085,
+    "cold_relevant_per_user_counts": {
+      "0": 3,
+      "1": 17
+    },
+    "note": "20 名冷启动用户共只有 17 个相关测试物品(17 人各 1 个、3 人各 2 个), 因此冷启动 P@10 上限为 17/(20*10)=0.085; 每命中 1 次即变化 0.005。"
+  },
+  "robustness": {
+    "itemknn": {
+      "p@10_mean": 0.215,
+      "p@10_std": 0.0008,
+      "r@10_mean": 0.7093,
+      "cold_p@10_mean": 0.045,
+      "cold_p@10_std": 0.005,
+      "runs": [
+        {
+          "p@10": 0.2153,
+          "r@10": 0.7103,
+          "cold_p@10": 0.045,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.2141,
+          "r@10": 0.7062,
+          "cold_p@10": 0.04,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.2156,
+          "r@10": 0.7113,
+          "cold_p@10": 0.05,
+          "cold_users": 20
+        }
+      ]
+    },
+    "mf": {
+      "p@10_mean": 0.1754,
+      "p@10_std": 0.0027,
+      "r@10_mean": 0.5787,
+      "cold_p@10_mean": 0.0133,
+      "cold_p@10_std": 0.0076,
+      "runs": [
+        {
+          "p@10": 0.1781,
+          "r@10": 0.5876,
+          "cold_p@10": 0.02,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.1753,
+          "r@10": 0.5784,
+          "cold_p@10": 0.015,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.1728,
+          "r@10": 0.5701,
+          "cold_p@10": 0.005,
+          "cold_users": 20
+        }
+      ]
+    },
+    "socialmf_fixed": {
+      "p@10_mean": 0.1983,
+      "p@10_std": 0.0018,
+      "r@10_mean": 0.6543,
+      "cold_p@10_mean": 0.0267,
+      "cold_p@10_std": 0.0115,
+      "runs": [
+        {
+          "p@10": 0.1969,
+          "r@10": 0.6495,
+          "cold_p@10": 0.04,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.2003,
+          "r@10": 0.6608,
+          "cold_p@10": 0.02,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.1978,
+          "r@10": 0.6526,
+          "cold_p@10": 0.02,
+          "cold_users": 20
+        }
+      ]
+    },
+    "socialmf_hybrid": {
+      "p@10_mean": 0.2168,
+      "p@10_std": 0.0018,
+      "r@10_mean": 0.7151,
+      "cold_p@10_mean": 0.045,
+      "cold_p@10_std": 0.005,
+      "runs": [
+        {
+          "p@10": 0.2147,
+          "r@10": 0.7082,
+          "cold_p@10": 0.045,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.2175,
+          "r@10": 0.7175,
+          "cold_p@10": 0.04,
+          "cold_users": 20
+        },
+        {
+          "p@10": 0.2181,
+          "r@10": 0.7196,
+          "cold_p@10": 0.05,
+          "cold_users": 20
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "buggy": {
+      "social_penalty": 0.15976,
+      "train_rmse": 1.00165
+    },
+    "fixed": {
+      "social_penalty": 0.15976,
+      "train_rmse": 1.00165
+    },
+    "buggy_last": {
+      "social_penalty": 2.28466,
+      "train_rmse": 0.11339
+    },
+    "fixed_last": {
+      "social_penalty": 0.01093,
+      "train_rmse": 0.07139
+    },
+    "buggy_consistency": {
+      "edge_cos": 0.1171,
+      "random_cos": 0.3627,
+      "social_penalty": 2.28466
+    },
+    "fixed_consistency": {
+      "edge_cos": 0.9851,
+      "random_cos": 0.9617,
+      "social_penalty": 0.01093
+    }
+  }
+}
