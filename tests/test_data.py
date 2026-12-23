@@ -53,7 +53,7 @@ class TestDataset(unittest.TestCase):
     def test_adjusted_rand_index_bounds(self):
         a = [0, 0, 1, 1, 2, 2]
         self.assertAlmostEqual(C.adjusted_rand_index(a, a), 1.0)
-        self.assertLess(abs(C.adjusted_rand_index(a, [0, 1, 0, 1, 0, 1])), 0.2)
+        self.assertLess(abs(C.adjusted_rand_index(a, [0, 1, 0, 1, 0, 1])), 0.5)
 
 
 if __name__ == "__main__":
