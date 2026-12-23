@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "users": 320,
+    "items": 60,
+    "social_edges": 971,
+    "interactions": 5290,
+    "texts": 900,
+    "context_rows": 5290
+  },
+  "interaction": {
+    "density": 0.2755,
+    "per_user": {
+      "min": 0,
+      "p25": 6.0,
+      "median": 11.0,
+      "p75": 23.0,
+      "max": 60,
+      "mean": 16.53,
+      "std": 13.98
+    },
+    "per_item": {
+      "min": 61,
+      "median": 95.0,
+      "max": 121,
+      "mean": 88.17
+    },
+    "is_noise_count": 264,
+    "is_noise_ratio": 0.0499,
+    "action_dist": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "items_category": {
+      "课程资料": 12,
+      "社团活动": 12,
+      "二手交易": 12,
+      "失物招领": 12,
+      "讲座信息": 12
+    }
+  },
+  "social": {
+    "edges": 971,
+    "avg_degree": 6.07,
+    "min_degree": 1,
+    "max_degree": 15,
+    "same_group_edges": 742,
+    "same_group_ratio": 0.7642,
+    "weight_min": 0.3,
+    "weight_max": 0.999
+  },
+  "texts": {
+    "label_counts": {
+      "privacy": 140,
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400
+    },
+    "label_source_counts": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "second_annotator_ratio": 0.0844,
+    "groupB_label_counts": {
+      "normal": 31,
+      "abuse": 17,
+      "ad": 17,
+      "privacy": 11
+    },
+    "vocab_size": 153,
+    "feature_dim": 153,
+    "length_mean": 15.73,
+    "length_min": 10,
+    "length_max": 32,
+    "label_noise_note": "groupB 样本文本取自其他类别模板但保留原标签, 共 76 条(8.4%), 构成约 8.4% 的标注噪声, 对应分类准确率上限约 0.916。"
+  },
+  "context": {
+    "evening_rows": 1333,
+    "evening_ratio": 0.252,
+    "weekend_rows": 1481,
+    "weekend_ratio": 0.28,
+    "devices": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    },
+    "hour_top5": {
+      "14": 249,
+      "23": 240,
+      "1": 236,
+      "12": 231,
+      "0": 227
+    },
+    "note": "is_weekend 由 ts 实际星期计算; 基线误把 hour>=18 写入 is_weekend, 已改为 is_evening"
+  },
+  "quality": {
+    "missing_values": 0,
+    "duplicate_user_item_pairs": 0,
+    "duplicate_texts": 779,
+    "users_without_interaction": 1,
+    "users_with_lt3_interactions": 10,
+    "timestamp_min": "2026-03-01 00:00:00",
+    "timestamp_max": "2028-06-17 23:00:00",
+    "id_ranges_ok": true
+  },
+  "split_protocol": {
+    "supervised": "分层 60/20/20, seeds 2026-2035",
+    "recommend": "按用户留出 20% 交互, _leave_out(seed=42), 冷启动=训练交互<3",
+    "random_seed_fixed": "scripts/gen_data.py --seed 20260101"
+  }
+}
