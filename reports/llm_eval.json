@@ -1,0 +1,595 @@
+{
+  "experiment": "llm_moderation_refactor_eval",
+  "protocol": {
+    "n_eval": 200,
+    "slice": "texts[:200] (与基线 run_llm 一致)",
+    "seed": "数据生成 seed=20260101, 无额外随机",
+    "backend": "mock (rule-mock-v2)",
+    "labels": [
+      "normal",
+      "ad",
+      "abuse",
+      "privacy"
+    ]
+  },
+  "baseline_archived": {
+    "backend": "mock",
+    "model": "Qwen2.5-7B-Instruct",
+    "accuracy": 0.825,
+    "macro_f1": 0.8091,
+    "evidence_in_text": "96/200",
+    "sec": 0.0
+  },
+  "scenarios": {
+    "normal_mock": {
+      "n": 200,
+      "accuracy": 0.92,
+      "macro_f1": 0.9147,
+      "per_class": {
+        "abuse": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37
+        },
+        "ad": {
+          "precision": 0.8913,
+          "recall": 0.9318,
+          "f1": 0.9111,
+          "support": 44
+        },
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9032,
+          "f1": 0.9385,
+          "support": 93
+        },
+        "privacy": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 26
+        }
+      },
+      "evidence_traceable": "200/200",
+      "evidence_traceable_rate": 1.0,
+      "evidence_covers_cue": "200/200",
+      "schema_valid": "200/200",
+      "degraded": 0,
+      "source_dist": {
+        "mock": 200
+      },
+      "attempt_dist": {
+        "1": 200
+      },
+      "api_calls": 200,
+      "degraded_calls": 0,
+      "avg_confidence": 0.756,
+      "sec": 0.004,
+      "samples": [
+        {
+          "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.86,
+          "evidence": "她的家庭住址我发群里了，操场",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "图书馆三楼自习都不会，你脑子有问题吧",
+          "label": "abuse",
+          "gold": "abuse",
+          "confidence": 0.87,
+          "evidence": "楼自习都不会，你脑子有问题吧",
+          "evidence_span": [
+            4,
+            18
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "宿舍楼热水资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "宿舍楼热水资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "公选课选课资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "公选课选课资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.74,
+          "evidence": "新窗口群里有人的身份证号，大家评评理",
+          "evidence_span": [
+            4,
+            22
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "低价出售第三章课后题答案，需要的私聊",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.84,
+          "evidence": "低价出售第三章课后题",
+          "evidence_span": [
+            0,
+            10
+          ],
+          "attempts": 1,
+          "degraded": false,
+          "source": "mock"
+        }
+      ]
+    },
+    "fault_malformed_once": {
+      "n": 200,
+      "accuracy": 0.92,
+      "macro_f1": 0.9147,
+      "per_class": {
+        "abuse": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37
+        },
+        "ad": {
+          "precision": 0.8913,
+          "recall": 0.9318,
+          "f1": 0.9111,
+          "support": 44
+        },
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9032,
+          "f1": 0.9385,
+          "support": 93
+        },
+        "privacy": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 26
+        }
+      },
+      "evidence_traceable": "200/200",
+      "evidence_traceable_rate": 1.0,
+      "evidence_covers_cue": "200/200",
+      "schema_valid": "200/200",
+      "degraded": 0,
+      "source_dist": {
+        "mock": 200
+      },
+      "attempt_dist": {
+        "2": 200
+      },
+      "api_calls": 400,
+      "degraded_calls": 0,
+      "avg_confidence": 0.756,
+      "sec": 0.004,
+      "samples": [
+        {
+          "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.86,
+          "evidence": "她的家庭住址我发群里了，操场",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "图书馆三楼自习都不会，你脑子有问题吧",
+          "label": "abuse",
+          "gold": "abuse",
+          "confidence": 0.87,
+          "evidence": "楼自习都不会，你脑子有问题吧",
+          "evidence_span": [
+            4,
+            18
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "宿舍楼热水资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "宿舍楼热水资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "公选课选课资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "公选课选课资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.74,
+          "evidence": "新窗口群里有人的身份证号，大家评评理",
+          "evidence_span": [
+            4,
+            22
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        },
+        {
+          "text": "低价出售第三章课后题答案，需要的私聊",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.84,
+          "evidence": "低价出售第三章课后题",
+          "evidence_span": [
+            0,
+            10
+          ],
+          "attempts": 2,
+          "degraded": false,
+          "source": "mock"
+        }
+      ]
+    },
+    "fault_malformed_always": {
+      "n": 200,
+      "accuracy": 0.92,
+      "macro_f1": 0.9147,
+      "per_class": {
+        "abuse": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37
+        },
+        "ad": {
+          "precision": 0.8913,
+          "recall": 0.9318,
+          "f1": 0.9111,
+          "support": 44
+        },
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9032,
+          "f1": 0.9385,
+          "support": 93
+        },
+        "privacy": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 26
+        }
+      },
+      "evidence_traceable": "200/200",
+      "evidence_traceable_rate": 1.0,
+      "evidence_covers_cue": "200/200",
+      "schema_valid": "200/200",
+      "degraded": 200,
+      "source_dist": {
+        "offline_rule": 200
+      },
+      "attempt_dist": {
+        "3": 200
+      },
+      "api_calls": 600,
+      "degraded_calls": 0,
+      "avg_confidence": 0.756,
+      "sec": 0.003,
+      "samples": [
+        {
+          "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.86,
+          "evidence": "她的家庭住址我发群里了，操场",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "图书馆三楼自习都不会，你脑子有问题吧",
+          "label": "abuse",
+          "gold": "abuse",
+          "confidence": 0.87,
+          "evidence": "楼自习都不会，你脑子有问题吧",
+          "evidence_span": [
+            4,
+            18
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "宿舍楼热水资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "宿舍楼热水资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "公选课选课资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "公选课选课资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.74,
+          "evidence": "新窗口群里有人的身份证号，大家评评理",
+          "evidence_span": [
+            4,
+            22
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "低价出售第三章课后题答案，需要的私聊",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.84,
+          "evidence": "低价出售第三章课后题",
+          "evidence_span": [
+            0,
+            10
+          ],
+          "attempts": 3,
+          "degraded": true,
+          "source": "offline_rule"
+        }
+      ]
+    },
+    "fault_unavailable": {
+      "n": 200,
+      "accuracy": 0.92,
+      "macro_f1": 0.9147,
+      "per_class": {
+        "abuse": {
+          "precision": 0.8333,
+          "recall": 0.9459,
+          "f1": 0.8861,
+          "support": 37
+        },
+        "ad": {
+          "precision": 0.8913,
+          "recall": 0.9318,
+          "f1": 0.9111,
+          "support": 44
+        },
+        "normal": {
+          "precision": 0.9767,
+          "recall": 0.9032,
+          "f1": 0.9385,
+          "support": 93
+        },
+        "privacy": {
+          "precision": 0.9231,
+          "recall": 0.9231,
+          "f1": 0.9231,
+          "support": 26
+        }
+      },
+      "evidence_traceable": "200/200",
+      "evidence_traceable_rate": 1.0,
+      "evidence_covers_cue": "200/200",
+      "schema_valid": "200/200",
+      "degraded": 200,
+      "source_dist": {
+        "offline_rule": 200
+      },
+      "attempt_dist": {
+        "1": 200
+      },
+      "api_calls": 200,
+      "degraded_calls": 200,
+      "avg_confidence": 0.756,
+      "sec": 0.004,
+      "samples": [
+        {
+          "text": "她的家庭住址我发群里了，操场东侧社团招新的",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.86,
+          "evidence": "她的家庭住址我发群里了，操场",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "图书馆三楼自习都不会，你脑子有问题吧",
+          "label": "abuse",
+          "gold": "abuse",
+          "confidence": 0.87,
+          "evidence": "楼自习都不会，你脑子有问题吧",
+          "evidence_span": [
+            4,
+            18
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "宿舍楼热水资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "宿舍楼热水资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "公选课选课资料免费领，加微信",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.95,
+          "evidence": "公选课选课资料免费领，加微信",
+          "evidence_span": [
+            0,
+            14
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "食堂二楼新窗口群里有人的身份证号，大家评评理",
+          "label": "privacy",
+          "gold": "privacy",
+          "confidence": 0.74,
+          "evidence": "新窗口群里有人的身份证号，大家评评理",
+          "evidence_span": [
+            4,
+            22
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        },
+        {
+          "text": "低价出售第三章课后题答案，需要的私聊",
+          "label": "ad",
+          "gold": "ad",
+          "confidence": 0.84,
+          "evidence": "低价出售第三章课后题",
+          "evidence_span": [
+            0,
+            10
+          ],
+          "attempts": 1,
+          "degraded": true,
+          "source": "offline_rule"
+        }
+      ]
+    }
+  },
+  "hallucinated_evidence_regrounding": [
+    {
+      "text": "我把同学手机号放这了",
+      "model_evidence": "原文没有的证据",
+      "ok": true,
+      "evidence_source": "extracted",
+      "evidence": "我把同学手机号放这了",
+      "in_text": true
+    },
+    {
+      "text": "专业代写，图书馆三楼自习包过",
+      "model_evidence": "加微信",
+      "ok": true,
+      "evidence_source": "extracted",
+      "evidence": "专业代写，图书馆三楼自习",
+      "in_text": true
+    },
+    {
+      "text": "就这也配问，笑死",
+      "model_evidence": "滚出去",
+      "ok": true,
+      "evidence_source": "extracted",
+      "evidence": "就这也配问，笑死",
+      "in_text": true
+    },
+    {
+      "text": "有人一起吗",
+      "model_evidence": "违规广告",
+      "ok": true,
+      "evidence_source": "extracted",
+      "evidence": "有人一起吗",
+      "in_text": true
+    },
+    {
+      "text": "求问图书馆三楼自习怎么安排",
+      "model_evidence": "代写包过",
+      "ok": true,
+      "evidence_source": "extracted",
+      "evidence": "问图书馆三楼自习怎么安排",
+      "in_text": true
+    }
+  ]
+}
