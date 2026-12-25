@@ -241,6 +241,8 @@ class LLMClient:
     def moderate(self, text, max_retries=2):
         """结构化审核: 解析失败自动重试; 重试耗尽或后端不可用时离线规则降级。"""
         text = text or ""
+        if self.fault == "malformed_once":
+            self._fault_used = False  # 每次审核请求的首轮都模拟一次格式错误
         messages = [{"role": "system", "content": DEFAULT_SYSTEM},
                     {"role": "user", "content": text}]
         trace = []
