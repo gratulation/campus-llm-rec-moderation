@@ -1,0 +1,246 @@
+{
+  "experiment": "explainability_verification",
+  "users": 320,
+  "verified_users": 320,
+  "total_recommendations": 3079,
+  "personal_recommendations": 3079,
+  "item_similarity_basis": 3069,
+  "popularity_basis": 10,
+  "violations": [],
+  "violation_count": 0,
+  "verification_rate": 1.0,
+  "sec": 0.03,
+  "examples": [
+    {
+      "user": "u0008",
+      "items": [
+        {
+          "item_id": "i0031",
+          "title": "内容31",
+          "reason": "因为你关注《内容51》所在的课程资料内容，所以为你推荐《内容31》",
+          "basis_text": "你曾浏览《内容51》（课程资料），与本条物品余弦相似度 0.64，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0051",
+            "source_title": "内容51",
+            "source_category": "课程资料",
+            "similarity": 0.639,
+            "category_match": true
+          }
+        },
+        {
+          "item_id": "i0030",
+          "title": "内容30",
+          "reason": "因为你关注《内容35》所在的讲座信息内容，所以为你推荐《内容30》",
+          "basis_text": "你曾浏览《内容35》（讲座信息），与本条物品余弦相似度 0.74，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0035",
+            "source_title": "内容35",
+            "source_category": "讲座信息",
+            "similarity": 0.7385,
+            "category_match": true
+          }
+        },
+        {
+          "item_id": "i0022",
+          "title": "内容22",
+          "reason": "因为你关注《内容32》所在的社团活动内容，所以为你推荐《内容22》",
+          "basis_text": "你曾浏览《内容32》（社团活动），与本条物品余弦相似度 0.68，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0032",
+            "source_title": "内容32",
+            "source_category": "社团活动",
+            "similarity": 0.6772,
+            "category_match": true
+          }
+        }
+      ]
+    },
+    {
+      "user": "u0010",
+      "items": [
+        {
+          "item_id": "i0021",
+          "title": "内容21",
+          "reason": "因为你关注《内容51》所在的课程资料内容，所以为你推荐《内容21》",
+          "basis_text": "你曾浏览《内容51》（课程资料），与本条物品余弦相似度 0.65，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0051",
+            "source_title": "内容51",
+            "source_category": "课程资料",
+            "similarity": 0.6531,
+            "category_match": true
+          }
+        },
+        {
+          "item_id": "i0014",
+          "title": "内容14",
+          "reason": "因为你关注《内容18》所在的二手交易内容，所以为你推荐《内容14》",
+          "basis_text": "你曾浏览《内容18》（二手交易），与本条物品余弦相似度 0.69",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0018",
+            "source_title": "内容18",
+            "source_category": "二手交易",
+            "similarity": 0.6939,
+            "category_match": false
+          }
+        },
+        {
+          "item_id": "i0011",
+          "title": "内容11",
+          "reason": "因为你关注《内容26》所在的课程资料内容，所以为你推荐《内容11》",
+          "basis_text": "你曾浏览《内容26》（课程资料），与本条物品余弦相似度 0.66，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0026",
+            "source_title": "内容26",
+            "source_category": "课程资料",
+            "similarity": 0.664,
+            "category_match": true
+          }
+        }
+      ]
+    },
+    {
+      "user": "u0020",
+      "items": [
+        {
+          "item_id": "i0042",
+          "title": "内容42",
+          "reason": "因为你关注《内容7》所在的社团活动内容，所以为你推荐《内容42》",
+          "basis_text": "你曾浏览《内容7》（社团活动），与本条物品余弦相似度 0.65，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0007",
+            "source_title": "内容7",
+            "source_category": "社团活动",
+            "similarity": 0.6528,
+            "category_match": true
+          }
+        },
+        {
+          "item_id": "i0031",
+          "title": "内容31",
+          "reason": "因为你关注《内容16》所在的课程资料内容，所以为你推荐《内容31》",
+          "basis_text": "你曾浏览《内容16》（课程资料），与本条物品余弦相似度 0.61，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0016",
+            "source_title": "内容16",
+            "source_category": "课程资料",
+            "similarity": 0.6082,
+            "category_match": true
+          }
+        },
+        {
+          "item_id": "i0055",
+          "title": "内容55",
+          "reason": "因为你关注《内容40》所在的讲座信息内容，所以为你推荐《内容55》",
+          "basis_text": "你曾浏览《内容40》（讲座信息），与本条物品余弦相似度 0.66，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0040",
+            "source_title": "内容40",
+            "source_category": "讲座信息",
+            "similarity": 0.6639,
+            "category_match": true
+          }
+        }
+      ]
+    },
+    {
+      "user": "u0100",
+      "items": [
+        {
+          "item_id": "i0008",
+          "title": "内容8",
+          "reason": "因为你关注《内容59》所在的失物招领内容，所以为你推荐《内容8》",
+          "basis_text": "你曾浏览《内容59》（失物招领），与本条物品余弦相似度 0.71",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0059",
+            "source_title": "内容59",
+            "source_category": "失物招领",
+            "similarity": 0.7055,
+            "category_match": false
+          }
+        },
+        {
+          "item_id": "i0004",
+          "title": "内容4",
+          "reason": "因为你关注《内容23》所在的二手交易内容，所以为你推荐《内容4》",
+          "basis_text": "你曾浏览《内容23》（二手交易），与本条物品余弦相似度 0.71",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0023",
+            "source_title": "内容23",
+            "source_category": "二手交易",
+            "similarity": 0.7072,
+            "category_match": false
+          }
+        },
+        {
+          "item_id": "i0034",
+          "title": "内容34",
+          "reason": "因为你关注《内容29》所在的失物招领内容，所以为你推荐《内容34》",
+          "basis_text": "你曾浏览《内容29》（失物招领），与本条物品余弦相似度 0.68，同类别",
+          "basis": {
+            "type": "item_similarity",
+            "source_item_id": "i0029",
+            "source_title": "内容29",
+            "source_category": "失物招领",
+            "similarity": 0.684,
+            "category_match": true
+          }
+        }
+      ]
+    },
+    {
+      "user": "u0320",
+      "items": [
+        {
+          "item_id": "i0001",
+          "title": "内容1",
+          "reason": "因为你关注全站热门的课程资料内容，所以为你推荐《内容1》",
+          "basis_text": "暂无历史行为，按全站热度排序（课程资料）",
+          "basis": {
+            "type": "popularity",
+            "note": "该用户暂无可用历史行为，按全站热度推荐"
+          }
+        },
+        {
+          "item_id": "i0002",
+          "title": "内容2",
+          "reason": "因为你关注全站热门的社团活动内容，所以为你推荐《内容2》",
+          "basis_text": "暂无历史行为，按全站热度排序（社团活动）",
+          "basis": {
+            "type": "popularity",
+            "note": "该用户暂无可用历史行为，按全站热度推荐"
+          }
+        },
+        {
+          "item_id": "i0003",
+          "title": "内容3",
+          "reason": "因为你关注全站热门的二手交易内容，所以为你推荐《内容3》",
+          "basis_text": "暂无历史行为，按全站热度排序（二手交易）",
+          "basis": {
+            "type": "popularity",
+            "note": "该用户暂无可用历史行为，按全站热度推荐"
+          }
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "推荐物品未交互",
+    "依据来源物品在交互历史中",
+    "相似度与物品余弦矩阵一致(容差1e-3)",
+    "类别匹配标记一致",
+    "basis_text 含来源标题",
+    "reason 非空"
+  ]
+}
