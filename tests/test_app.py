@@ -34,6 +34,9 @@ class TestAPI(unittest.TestCase):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
         self.assertIn("校园社群", r.text)
+        for token in ('role="tablist"', "page-login", "page-publish", "page-feed", "page-audit",
+                      "核验依据", "aria-live"):
+            self.assertIn(token, r.text)
         self.assertEqual(self.client.get("/api/health").json()["status"], "ok")
 
     def test_login(self):
