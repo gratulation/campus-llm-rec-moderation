@@ -1,0 +1,57 @@
+{
+  "experiment": "optional_diversity_novelty",
+  "protocol": {
+    "split_seed": 42,
+    "k": 10,
+    "n_users": 320,
+    "n_items": 60,
+    "item_sim": "全量交互矩阵上的物品余弦相似度",
+    "pop_stats_train": {
+      "min": 47,
+      "median": 76.0,
+      "max": 99
+    }
+  },
+  "models": {
+    "popularity": {
+      "p@10": 0.1278,
+      "r@10": 0.4216,
+      "ild@10": 0.4841,
+      "novelty@10": 5.6292,
+      "coverage": 0.8667,
+      "cat_div@10": 2.8563
+    },
+    "itemknn": {
+      "p@10": 0.2153,
+      "r@10": 0.7103,
+      "ild@10": 0.3999,
+      "novelty@10": 5.8467,
+      "coverage": 1.0,
+      "cat_div@10": 2.6594
+    },
+    "mf": {
+      "p@10": 0.1781,
+      "r@10": 0.5876,
+      "ild@10": 0.467,
+      "novelty@10": 5.9218,
+      "coverage": 1.0,
+      "cat_div@10": 3.5281
+    },
+    "socialmf_fixed": {
+      "p@10": 0.1969,
+      "r@10": 0.6495,
+      "ild@10": 0.4454,
+      "novelty@10": 5.9119,
+      "coverage": 1.0,
+      "cat_div@10": 3.2344
+    },
+    "hybrid(ours)": {
+      "p@10": 0.2147,
+      "r@10": 0.7082,
+      "ild@10": 0.4081,
+      "novelty@10": 5.8656,
+      "coverage": 1.0,
+      "cat_div@10": 2.6938
+    }
+  }
+}
